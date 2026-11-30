@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>croncho · كرونكو</title><link rel="stylesheet" href="main.css"></head><body><div id="root"></div>
+<script>
+window.instinctFile={initialRoute:"/",route:function(){},request:function(k,a){
+ try{if(k==="local.read"){var v=localStorage.getItem("cr:"+a.key);return Promise.resolve(v===null?{status:"saved"}:{status:"saved",value:v});}
+ if(k==="local.write"){localStorage.setItem("cr:"+a.key,a.value);return Promise.resolve({status:"saved"});}}catch(e){}
+ return Promise.resolve({status:"unsupported"});}};
+</script>
+<script src="main.js"></script></body></html>
