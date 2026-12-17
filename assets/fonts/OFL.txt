@@ -1,0 +1,4 @@
+IBM Plex Sans Arabic is licensed under the SIL Open Font License, Version 1.1.
+Copyright 2019 IBM Corporation. Full licence text: https://openfontlicense.org
+The font files in this folder are the Arabic and Latin web subsets served by
+Google Fonts for IBM Plex Sans Arabic (weights 400, 600, 700).
