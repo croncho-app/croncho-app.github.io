@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>أدويتي · كرونكو</title>
+  <meta name="description" content="سجّل أدويتك ومواعيدها في كرونكو، وخلي الموقع يفكّرك بمواعيد الدوا طول ما الصفحة مفتوحة.">
+  <meta name="theme-color" content="#0a5f67">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="كرونكو Croncho">
+  <meta property="og:title" content="أدويتي · كرونكو">
+  <meta property="og:description" content="سجّل أدويتك ومواعيدها في كرونكو، وخلي الموقع يفكّرك بمواعيد الدوا طول ما الصفحة مفتوحة.">
+  <meta property="og:locale" content="ar_EG">
+  <link rel="canonical" href="https://croncho-app.github.io/meds.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>(function(){try{var t=localStorage.getItem("cr:theme");if(t==="\"dark\""||t==="dark"){document.documentElement.setAttribute("data-theme","dark");}var s=parseInt(localStorage.getItem("cr:size"),10);if(s===1){document.documentElement.setAttribute("data-size","lg");}else if(s===2){document.documentElement.setAttribute("data-size","xl");}}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-name">كرونكو<small>CRONCHO</small></span>
+      </a>
+      <div class="header-tools">
+        <button class="icon-btn" type="button" data-search-open aria-label="ابحث في الموقع">⌕</button>
+        <button class="icon-btn" type="button" data-size-toggle aria-label="حجم الخط">أ</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="الوضع الداكن">☾</button>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="التنقل الرئيسي">
+    <ul>
+      <li><a href="index.html">الأمراض</a></li>
+      <li><a href="meds.html" aria-current="page">أدويتي</a></li>
+      <li><a href="ask.html">اسأل كرونكو</a></li>
+      <li><a href="community.html">مجتمع الدعم</a></li>
+      <li><a href="about.html">عن الموقع</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <ul class="crumbs"><li><a href="index.html">الرئيسية</a></li><li>أدويتي</li></ul>
+        <h1>أدويتي</h1>
+        <p class="sub">سجّل أدويتك ومواعيدها، وخلي الموقع يفكّرك وقت ما الصفحة مفتوحة.</p>
+      </div>
+      <div class="care care--warn">
+        <h3>قبل ما تبدأ</h3>
+        <p>ده تنبيه شخصي على جهازك، مش سجل طبي ومش بديل عن روشتة الدكتور. الأدوية والجرعات بتتحدد من طبيبك، والموقع مش بيوصف علاج. ولو دواك أنسولين أو مضاد للتجلط، أي جرعة فايتة متعوّضهاش من نفسك.</p>
+      </div>
+      <div class="care care--info">
+        <h3>إزاي التنبيه بيشتغل؟</h3>
+        <p>التنبيه بيشتغل <strong>طول ما الصفحة دي مفتوحة</strong> في المتصفح. لو قفلت الصفحة أو التاب، التنبيه بيقف. البيانات محفوظة على جهازك بس، ومش بتتبعت لأي مكان. لو عايز تنبيه يشتغل والتطبيق مقفول، استخدم منبه الموبايل العادي كمان.</p>
+      </div>
+      <section class="section">
+        <h2><span class="num" aria-hidden="true">+</span>ضيف دوا</h2>
+        <form id="med-form">
+          <div class="row row--3">
+            <label class="field"><span>اسم الدوا</span><input type="text" name="name" required placeholder="مثال: ميتفورمين"></label>
+            <label class="field"><span>الجرعة (اختياري)</span><input type="text" name="dose" placeholder="مثال: قرص ٥٠٠ مجم"></label>
+            <label class="field"><span>المواعيد</span><input type="text" name="times" placeholder="مثال: 08:00, 20:00" required></label>
+          </div>
+          <p class="note">اكتب المواعيد بنظام ٢٤ ساعة وبينهم فاصلة. مثال: 08:00, 14:00, 21:00</p>
+          <button class="btn" type="submit">ضيف الدوا</button>
+          <button class="btn btn--ghost" type="button" id="med-enable" hidden>اسمح بالإشعارات</button>
+        </form>
+        <div id="med-alert" class="care care--ok" hidden></div>
+        <h3>أدويتي المسجلة</h3>
+        <div id="meds-list"><p class="note">لسه مفيش أدوية. ضيف أول دوا من الفورم.</p></div>
+        <p class="note">ملاحظة: البيانات محفوظة في المتصفح على الجهاز ده. لو مسحت بيانات المتصفح، القائمة بتتمسح.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h2>كرونكو Croncho</h2>
+        <p class="note">منصة عربية مبسطة لمساعدة مرضى الأمراض المزمنة وأسرهم على فهم المرض والتعايش معاه. مشروع تخرج بكلية التمريض، جامعة دمنهور.</p>
+      </div>
+      <div>
+        <h2>الأمراض</h2>
+        <ul>
+          <li><a href="diabetes.html">السكر</a></li>
+          <li><a href="hypertension.html">الضغط</a></li>
+          <li><a href="asthma.html">الربو</a></li>
+          <li><a href="sepsis.html">تسمم الدم</a></li>
+          <li><a href="ards.html">ARDS</a></li>
+          <li><a href="heart-failure.html">فشل القلب الحاد</a></li>
+          <li><a href="aki.html">الفشل الكلوي الحاد</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>الموقع</h2>
+        <ul>
+          <li><a href="about.html">عن الموقع والمصادر</a></li>
+          <li><a href="meds.html">أدويتي</a></li>
+          <li><a href="ask.html">اسأل كرونكو</a></li>
+          <li><a href="community.html">مجتمع الدعم</a></li>
+          <li><a href="tel:123">الإسعاف: ١٢٣</a></li>
+          <li><a href="tel:105">الخط الساخن: ١٠٥</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">هذا الموقع للتثقيف الصحي فقط، وليس بديلًا عن الطبيب. لا تغيّر علاجك أو تتوقف عنه من نفسك، واسأل طبيبك دائمًا عن حالتك. المعلومات مبنية على المصادر المذكورة في كل صفحة، وآخر مراجعة للمحتوى: ١٧ ديسمبر ٢٠٢٦.</p>
+  </footer>
+  <dialog class="search" id="search-dialog" aria-label="بحث">
+    <div class="search-head">
+      <label class="field" style="margin:0">
+        <span>ابحث في الموقع</span>
+        <input type="search" id="search-input" placeholder="مثال: ملح، هبوط، تطعيم، كحة" autocomplete="off">
+      </label>
+    </div>
+    <div class="search-body" id="search-results"></div>
+    <div class="search-head" style="border-top:1px solid var(--line);border-bottom:none;text-align:left">
+      <button class="btn btn--ghost btn--small" type="button" data-search-close>إغلاق</button>
+    </div>
+  </dialog>
+  <script src="assets/app.js"></script>
+</body>
+</html>
