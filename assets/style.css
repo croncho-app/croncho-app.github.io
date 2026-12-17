@@ -786,3 +786,8 @@ body.card-page { background: #f1efe9; padding: 1rem; }
 .glossary th, .glossary td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
 .glossary thead th { color: var(--ink-3); font-size: 0.8rem; }
 .glossary .gl-en { direction: ltr; text-align: left; color: var(--brand); font-weight: 600; white-space: nowrap; }
+
+/* Inline video (inhaler guide): 4:5 at every width, no letterboxing, no layout shift */
+.vid { margin: 22px 0 8px; }
+.vid-cap { font-size: 0.95rem; line-height: 1.75; margin: 0 0 12px; color: var(--ink-soft, #333); }
+.vid-player { display: block; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; height: auto; object-fit: cover; margin: 0 auto; border-radius: 14px; background: #0a1014; border: 1px solid rgba(10, 95, 103, 0.25); }
