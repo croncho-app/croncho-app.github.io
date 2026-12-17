@@ -814,3 +814,5 @@ body.card-page { background: #f1efe9; padding: 1rem; }
 .lockup--footer .lockup-name { font-size: 1.3rem; }
 .lockup--footer .lockup-name small { font-size: 0.625rem; }
 @media print { .lockup, .lockup-name { color: #000; } .lockup-name small { color: #444; } }
+/* Header keeps the Arabic name only; the Latin line stays in the footer. */
+.lockup--header .lockup-name small { display: none; }
