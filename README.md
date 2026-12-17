@@ -51,5 +51,3 @@
 ## التطوير
 
 الموقع منشور من الفرع `main` مباشرة (GitHub Pages). أي تعديل بيتم على ملفات HTML/CSS/JS في الجذر و`assets/`، وبعدها بيتعمل commit على `main` والموقع بيتحدث تلقائيًا.
-
-<!-- deploy-key check: CLI push works -->
