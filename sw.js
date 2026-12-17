@@ -1,7 +1,7 @@
 /* Croncho service worker: keeps the site readable and the log usable offline.
    Network-first for pages so a new deploy is picked up, cache fallback when
    the phone has no connection. */
-const CACHE = "croncho-409d8648e3";
+const CACHE = "croncho-d6f1794128";
 
 const CORE = [
   "./",
