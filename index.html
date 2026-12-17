@@ -1,1 +1,188 @@
-<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>croncho · كرونكو</title><link rel="stylesheet" href="17-main.css"></head><body><div id="root"></div><script>window.instinctFile={initialRoute:"/",route:function(){},request:function(k,a){try{if(k==="local.read"){var v=localStorage.getItem("cr:"+a.key);return Promise.resolve(v===null?{status:"saved"}:{status:"saved",value:v});}if(k==="local.write"){localStorage.setItem("cr:"+a.key,a.value);return Promise.resolve({status:"saved"});}}catch(e){}return Promise.resolve({status:"unsupported"});}};</script><script src="1-3-main.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>كرونكو · فهم مرضك المزمن يبدأ من هنا</title>
+  <meta name="description" content="كرونكو: منصة عربية مبسطة تساعد مرضى الأمراض المزمنة وأسرهم على فهم المرض، بعلامات الخطر والعلاج والمصادر الموثقة.">
+  <meta name="theme-color" content="#0a5f67">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="كرونكو Croncho">
+  <meta property="og:title" content="كرونكو · فهم مرضك المزمن يبدأ من هنا">
+  <meta property="og:description" content="كرونكو: منصة عربية مبسطة تساعد مرضى الأمراض المزمنة وأسرهم على فهم المرض، بعلامات الخطر والعلاج والمصادر الموثقة.">
+  <meta property="og:locale" content="ar_EG">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>(function(){try{var t=localStorage.getItem("cr:theme");if(t==="\"dark\""||t==="dark"){document.documentElement.setAttribute("data-theme","dark");}var s=parseInt(localStorage.getItem("cr:size"),10);if(s===1){document.documentElement.setAttribute("data-size","lg");}else if(s===2){document.documentElement.setAttribute("data-size","xl");}}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-name">كرونكو<small>CRONCHO</small></span>
+      </a>
+      <div class="header-tools">
+        <button class="icon-btn" type="button" data-search-open aria-label="ابحث في الموقع">⌕</button>
+        <button class="icon-btn" type="button" data-size-toggle aria-label="حجم الخط">أ</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="الوضع الداكن">☾</button>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="التنقل الرئيسي">
+    <ul>
+      <li><a href="index.html" aria-current="page">الأمراض</a></li>
+      <li><a href="meds.html">أدويتي</a></li>
+      <li><a href="ask.html">اسأل كرونكو</a></li>
+      <li><a href="community.html">مجتمع الدعم</a></li>
+      <li><a href="about.html">عن الموقع</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="kicker">منصة عربية للتثقيف الصحي</span>
+        <h1>فهم مرضك المزمن يبدأ من هنا</h1>
+        <p>شرح مبسط للأمراض المزمنة وحالات العناية المركزة، مكتوب للمريض وأسرته بالعربي، ومبني على مصادر طبية موثقة.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#conditions">ابدأ من الأمراض</a>
+          <a href="meds.html">أدويتي</a>
+          <a href="ask.html">اسأل كرونكو</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="care care--danger" style="margin-top:1.25rem">
+        <h3>في حالة طوارئ</h3>
+        <p>الإسعاف في مصر: <a href="tel:123"><strong>١٢٣</strong></a> · الخط الساخن لوزارة الصحة: <a href="tel:105"><strong>١٠٥</strong></a>. لو فيه ضيق نفس شديد، أو فقدان وعي، أو علامات جلطة، اتصل فورًا ومتستناش.</p>
+      </div>
+      <h2 id="conditions" style="margin:1.75rem 0 0.75rem;font-size:1.35rem">الأمراض المزمنة</h2>
+      <div class="grid grid--3">
+        <a class="cond" href="diabetes.html">
+          <span class="tag">مرض مزمن</span>
+          <h3>السكر</h3>
+          <span class="ar-en">Diabetes</span>
+          <p>ازاي تتعايش مع السكر وتتجنب مضاعفاته</p>
+          <span class="more">اقرأ الشرح ←</span>
+        </a>
+        <a class="cond" href="hypertension.html">
+          <span class="tag">مرض مزمن</span>
+          <h3>الضغط</h3>
+          <span class="ar-en">Hypertension</span>
+          <p>القاتل الصامت: اعرف ضغطك وتحكم فيه</p>
+          <span class="more">اقرأ الشرح ←</span>
+        </a>
+        <a class="cond" href="asthma.html">
+          <span class="tag">مرض مزمن</span>
+          <h3>الربو</h3>
+          <span class="ar-en">Asthma</span>
+          <p>تنفّس براحة: اعرف المحفزات واستخدم البخاخة صح</p>
+          <span class="more">اقرأ الشرح ←</span>
+        </a>
+      </div>
+      <h2 style="margin:2rem 0 0.5rem;font-size:1.35rem">حالات العناية المركزة الشائعة</h2>
+      <p class="note" style="margin-top:0">شرح مبسط للحالات الأكثر دخولًا للعناية المركزة، لمساعدة المريض وأسرته على فهم اللي بيحصل وعلامات الخطر. العلاج بيتم تحت إشراف الفريق الطبي.</p>
+      <div class="grid grid--2">
+        <a class="cond" href="sepsis.html">
+          <span class="tag">حالة عناية مركزة</span>
+          <h3>تسمم الدم (الإنتان)</h3>
+          <span class="ar-en">Sepsis</span>
+          <p>من أخطر حالات العناية: اكتشافه بدري بينقذ الحياة</p>
+          <span class="more">اقرأ الشرح ←</span>
+        </a>
+        <a class="cond" href="ards.html">
+          <span class="tag">حالة عناية مركزة</span>
+          <h3>متلازمة الضائقة التنفسية الحادة</h3>
+          <span class="ar-en">ARDS</span>
+          <p>لما الرئة مابتقدرش توصّل الأكسجين للدم</p>
+          <span class="more">اقرأ الشرح ←</span>
+        </a>
+        <a class="cond" href="heart-failure.html">
+          <span class="tag">حالة عناية مركزة</span>
+          <h3>الفشل القلبي الحاد</h3>
+          <span class="ar-en">Acute Heart Failure</span>
+          <p>لما القلب مايقدرش يضخ كفاية والمياه تتراكم في الرئة</p>
+          <span class="more">اقرأ الشرح ←</span>
+        </a>
+        <a class="cond" href="aki.html">
+          <span class="tag">حالة عناية مركزة</span>
+          <h3>الفشل الكلوي الحاد</h3>
+          <span class="ar-en">Acute Kidney Injury</span>
+          <p>الكلى بتتعب فجأة، وغالبًا ممكن ترجع لو اتعالج بدري</p>
+          <span class="more">اقرأ الشرح ←</span>
+        </a>
+      </div>
+      <h2 style="margin:2rem 0 0.75rem;font-size:1.35rem">خدمات الموقع</h2>
+      <div class="grid grid--3">
+        <a class="service" href="meds.html">
+          <span class="ico" aria-hidden="true">🔔</span>
+          <span><h3>أدويتي</h3><p>سجّل أدويتك ومواعيدها، وخلي الموقع يفكّرك وقت ما الصفحة مفتوحة.</p></span>
+        </a>
+        <a class="service" href="ask.html">
+          <span class="ico" aria-hidden="true">⌕</span>
+          <span><h3>اسأل كرونكو</h3><p>اسأل بسؤالك، وهنورجيك أقرب إجابة من الأسئلة الشائعة الموثقة.</p></span>
+        </a>
+        <a class="service" href="community.html">
+          <span class="ico" aria-hidden="true">💬</span>
+          <span><h3>مجتمع الدعم</h3><p>رسائل تشجيع ونصايح عملية لكل مرض، مكتوبة من فريق كرونكو.</p></span>
+        </a>
+      </div>
+      <section class="card" style="margin-top:1.5rem">
+        <h2 style="margin:0 0 0.5rem;font-size:1.15rem">ليه تثق في المحتوى؟</h2>
+        <ul style="margin:0.4rem 0 0;padding-inline-start:1.2rem">
+          <li>كل صفحة ليها قائمة مصادر في آخرها، من منظمة الصحة العالمية وCDC وNHS وجمعيات علمية متخصصة.</li>
+          <li>مفيش أرقام أو جرعات من غير مصدر، وبنقول بصراحة لما حاجة مش مؤكدة.</li>
+          <li>كل صفحة بتوضح تاريخ آخر مراجعة، والموقع مشروع تخرج بكلية التمريض جامعة دمنهور.</li>
+        </ul>
+        <p style="margin:0.75rem 0 0"><a href="about.html">اقرأ طريقة كتابة المحتوى والمصادر ←</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h2>كرونكو Croncho</h2>
+        <p class="note">منصة عربية مبسطة لمساعدة مرضى الأمراض المزمنة وأسرهم على فهم المرض والتعايش معاه. مشروع تخرج بكلية التمريض، جامعة دمنهور.</p>
+      </div>
+      <div>
+        <h2>الأمراض</h2>
+        <ul>
+          <li><a href="diabetes.html">السكر</a></li>
+          <li><a href="hypertension.html">الضغط</a></li>
+          <li><a href="asthma.html">الربو</a></li>
+          <li><a href="sepsis.html">تسمم الدم</a></li>
+          <li><a href="ards.html">ARDS</a></li>
+          <li><a href="heart-failure.html">فشل القلب الحاد</a></li>
+          <li><a href="aki.html">الفشل الكلوي الحاد</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>الموقع</h2>
+        <ul>
+          <li><a href="about.html">عن الموقع والمصادر</a></li>
+          <li><a href="meds.html">أدويتي</a></li>
+          <li><a href="ask.html">اسأل كرونكو</a></li>
+          <li><a href="community.html">مجتمع الدعم</a></li>
+          <li><a href="tel:123">الإسعاف: ١٢٣</a></li>
+          <li><a href="tel:105">الخط الساخن: ١٠٥</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">هذا الموقع للتثقيف الصحي فقط، وليس بديلًا عن الطبيب. لا تغيّر علاجك أو تتوقف عنه من نفسك، واسأل طبيبك دائمًا عن حالتك. المعلومات مبنية على المصادر المذكورة في كل صفحة، وآخر مراجعة للمحتوى: ١٧ ديسمبر ٢٠٢٦.</p>
+  </footer>
+  <dialog class="search" id="search-dialog" aria-label="بحث">
+    <div class="search-head">
+      <label class="field" style="margin:0">
+        <span>ابحث في الموقع</span>
+        <input type="search" id="search-input" placeholder="مثال: ملح، هبوط، تطعيم، كحة" autocomplete="off">
+      </label>
+    </div>
+    <div class="search-body" id="search-results"></div>
+    <div class="search-head" style="border-top:1px solid var(--line);border-bottom:none;text-align:left">
+      <button class="btn btn--ghost btn--small" type="button" data-search-close>إغلاق</button>
+    </div>
+  </dialog>
+  <script src="assets/app.js"></script>
+</body>
+</html>
