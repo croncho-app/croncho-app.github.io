@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>سجل القياسات · كرونكو</title>
+  <meta name="description" content="سجل ضغط وسكر محلي على جهازك، مع اتجاه القراءات وملخص مطبوع للدكتور. البيانات لا ترفع لأي مكان.">
+  <meta name="theme-color" content="#0a5f67">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="كرونكو Croncho">
+  <meta property="og:title" content="سجل القياسات · كرونكو">
+  <meta property="og:description" content="سجل ضغط وسكر محلي على جهازك، مع اتجاه القراءات وملخص مطبوع للدكتور. البيانات لا ترفع لأي مكان.">
+  <meta property="og:locale" content="ar_EG">
+  <link rel="canonical" href="https://croncho-app.github.io/log.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>(function(){try{var t=localStorage.getItem("cr:theme");if(t==="\"dark\""||t==="dark"){document.documentElement.setAttribute("data-theme","dark");}var s=parseInt(localStorage.getItem("cr:size"),10);if(s===1){document.documentElement.setAttribute("data-size","lg");}else if(s===2){document.documentElement.setAttribute("data-size","xl");}}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-name">كرونكو<small>CRONCHO</small></span>
+      </a>
+      <div class="header-tools">
+        <button class="icon-btn" type="button" data-search-open aria-label="ابحث في الموقع">⌕</button>
+        <button class="icon-btn" type="button" data-size-toggle aria-label="حجم الخط">أ</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="الوضع الداكن">☾</button>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="التنقل الرئيسي">
+    <ul>
+      <li><a href="index.html">الأمراض</a></li>
+      <li><a href="log.html" aria-current="page">القياسات</a></li>
+      <li><a href="meds.html">أدويتي</a></li>
+      <li><a href="cards.html">البطاقات</a></li>
+      <li><a href="ask.html">اسأل كرونكو</a></li>
+      <li><a href="community.html">مجتمع الدعم</a></li>
+      <li><a href="about.html">عن كرونكو</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <ul class="crumbs"><li><a href="index.html">الرئيسية</a></li><li>سجل القياسات</li></ul>
+        <h1>سجل القياسات</h1>
+        <p class="sub">سجّل قراءات الضغط والسكر، وشوف الاتجاه، واطبع ملخص تاخده للدكتور.</p>
+      </div>
+      <div class="care care--ok">
+        <h3>بياناتك تفضل على جهازك</h3>
+        <p>كل القراءات بتتحفظ في المتصفح على الموبايل أو الكمبيوتر ده بس. مفيش حساب، ومفيش سيرفر، ومفيش أي حاجة بتترفع أو بتتبعت لأي مكان. لو مسحت بيانات المتصفح، السجل بيتمسح معاها، فاطبع الملخص لو محتاجه.</p>
+      </div>
+      <div class="care care--info">
+        <h3>بيشتغل من غير نت</h3>
+        <p>بعد أول زيارة للموقع، الصفحة دي بتفضل شغالة حتى في وضع الطيران، والقراءات بتتحفظ عادي.</p>
+      </div>
+
+      <section class="section">
+        <h2><span class="num" aria-hidden="true">١</span>قياسات الضغط</h2>
+        <form id="bp-form" class="log-form">
+          <div class="row row--4">
+            <label class="field"><span>التاريخ</span><input type="date" name="date" required></label>
+            <label class="field"><span>الوقت</span><input type="time" name="time" required></label>
+            <label class="field"><span>الانقباضي</span><input type="number" name="sys" min="50" max="300" inputmode="numeric" placeholder="120" required></label>
+            <label class="field"><span>الانبساطي</span><input type="number" name="dia" min="20" max="200" inputmode="numeric" placeholder="80" required></label>
+          </div>
+          <div class="row row--4">
+            <label class="field"><span>النبض (اختياري)</span><input type="number" name="pulse" min="20" max="250" inputmode="numeric" placeholder="75"></label>
+            <label class="field" style="grid-column: span 2"><span>ملاحظة (اختياري)</span><input type="text" name="note" placeholder="مثال: بعد مشي، أو قبل الدوا"></label>
+          </div>
+          <button class="btn" type="submit">ضيف قراءة الضغط</button>
+        </form>
+        <div id="bp-chart" class="chart" aria-hidden="true"></div>
+        <div id="bp-table"></div>
+      </section>
+
+      <section class="section">
+        <h2><span class="num" aria-hidden="true">٢</span>قياسات السكر</h2>
+        <form id="bg-form" class="log-form">
+          <div class="row row--4">
+            <label class="field"><span>التاريخ</span><input type="date" name="date" required></label>
+            <label class="field"><span>الوقت</span><input type="time" name="time" required></label>
+            <label class="field"><span>القراءة (مجم/دل)</span><input type="number" name="value" min="20" max="800" inputmode="numeric" placeholder="120" required></label>
+            <label class="field"><span>نوع القياس</span>
+              <select name="kind">
+                <option value="صايم">صايم</option>
+                <option value="بعد الأكل بساعتين">بعد الأكل بساعتين</option>
+                <option value="عشوائي">عشوائي</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>ملاحظة (اختياري)</span><input type="text" name="note" placeholder="مثال: بعد وجبة كبيرة"></label>
+          <button class="btn" type="submit">ضيف قراءة السكر</button>
+        </form>
+        <div id="bg-chart" class="chart" aria-hidden="true"></div>
+        <div id="bg-table"></div>
+      </section>
+
+      <section class="section" id="summary-section">
+        <h2><span class="num" aria-hidden="true">٣</span>الملخص للدكتور</h2>
+        <p class="note">الملخص بيطبع جدول القراءات مع المتوسط وأعلى وأقل قراءة وعدد القراءات، عشان الدكتور يشوف الصورة كاملة في الزيارة.</p>
+        <div class="row" style="grid-template-columns:1fr;max-width:32rem">
+          <label class="field"><span>اسم المريض (يظهر في الملخص)</span><input type="text" id="log-name" placeholder="اكتب الاسم"></label>
+        </div>
+        <p class="tts-row">
+          <button class="btn" type="button" id="log-print">اطبع الملخص</button>
+          <button class="btn btn--ghost" type="button" id="log-clear">امسح كل البيانات</button>
+        </p>
+        <div id="print-summary" class="print-summary"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h2>كرونكو Croncho</h2>
+        <p class="note">منصة عربية مبسطة لمساعدة مرضى الأمراض المزمنة وأسرهم على فهم المرض والتعايش معاه. مشروع تخرج بكلية التمريض، جامعة دمنهور.</p>
+      </div>
+      <div>
+        <h2>الأمراض</h2>
+        <ul>
+          <li><a href="diabetes.html">السكر</a></li>
+          <li><a href="hypertension.html">الضغط</a></li>
+          <li><a href="asthma.html">الربو</a></li>
+          <li><a href="sepsis.html">تسمم الدم</a></li>
+          <li><a href="ards.html">ARDS</a></li>
+          <li><a href="heart-failure.html">فشل القلب الحاد</a></li>
+          <li><a href="aki.html">الفشل الكلوي الحاد</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>الموقع</h2>
+        <ul>
+          <li><a href="about.html">عن الموقع والمصادر</a></li>
+          <li><a href="meds.html">أدويتي</a></li>
+          <li><a href="ask.html">اسأل كرونكو</a></li>
+          <li><a href="community.html">مجتمع الدعم</a></li>
+          <li><a href="tel:123">الإسعاف: ١٢٣</a></li>
+          <li><a href="tel:105">الخط الساخن: ١٠٥</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">هذا الموقع للتثقيف الصحي فقط، وليس بديلًا عن الطبيب. لا تغيّر علاجك أو تتوقف عنه من نفسك، واسأل طبيبك دائمًا عن حالتك. المعلومات مبنية على المصادر المذكورة في كل صفحة، وآخر مراجعة للمحتوى: ١٧ ديسمبر ٢٠٢٦.</p>
+  </footer>
+  <dialog class="search" id="search-dialog" aria-label="بحث">
+    <div class="search-head">
+      <label class="field" style="margin:0">
+        <span>ابحث في الموقع</span>
+        <input type="search" id="search-input" placeholder="مثال: ملح، هبوط، تطعيم، كحة" autocomplete="off">
+      </label>
+    </div>
+    <div class="search-body" id="search-results"></div>
+    <div class="search-head" style="border-top:1px solid var(--line);border-bottom:none;text-align:left">
+      <button class="btn btn--ghost btn--small" type="button" data-search-close>إغلاق</button>
+    </div>
+  </dialog>
+  <script src="assets/app.js"></script>
+</body>
+</html>
