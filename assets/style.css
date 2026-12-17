@@ -393,6 +393,14 @@ html[data-theme="dark"] .hero {
 .care li { margin: 0.25rem 0; }
 .care--danger { background: var(--danger-bg); border-color: var(--danger); }
 .care--danger h3 { color: var(--danger); }
+.emergency-pill { margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; }
+.emergency-pill a { display: inline-block; border: 2px solid var(--danger); color: var(--danger); background: var(--danger-bg); border-radius: 999px; padding: 0.3rem 0.7rem; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+.emergency-pill a:hover { text-decoration: underline; }
+.alert-action { margin: 0 0 0.6rem; font-weight: 700; }
+.alert-action a { color: var(--danger); font-weight: 800; text-decoration: underline; }
+.first10 { margin: 0 0 0.75rem; }
+.first10 ol { margin: 0.3rem 0 0; padding-inline-start: 1.2rem; }
+.first10 li { margin: 0.25rem 0; }
 .care--warn { background: var(--warn-bg); border-color: var(--warn); }
 .care--warn h3 { color: var(--warn); }
 .care--info { background: var(--info-bg); border-color: var(--brand); }
