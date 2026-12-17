@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">كرونكو — الحرف النابض</title>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46.8 49.6 A23 23 0 1 1 46.8 14.4" stroke-width="7"/>
+    <path d="M46.8 14.4 L50 14.4 L53 7.5 L56.5 23 L59.5 14.4 L61.5 14.4" stroke-width="3.5"/>
+  </g>
+</svg>
