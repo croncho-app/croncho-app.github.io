@@ -1,7 +1,7 @@
 /* Croncho service worker: keeps the site readable and the log usable offline.
    Network-first for pages so a new deploy is picked up, cache fallback when
    the phone has no connection. */
-const CACHE = "croncho-1f538ccb2d";
+const CACHE = "croncho-48d8345cc7";
 
 const CORE = [
   "./",
@@ -34,7 +34,8 @@ const CORE = [
   "assets/fonts/plex-arabic-400.woff2",
   "assets/fonts/plex-arabic-600.woff2",
   "assets/fonts/plex-arabic-700.woff2",
-  "search-index.json"
+  "search-index.json",
+  "assets/search-index.js"
 ];
 
 self.addEventListener("install", (event) => {

@@ -121,6 +121,22 @@
   var searchBody = document.getElementById("search-results");
   var index = null;
 
+  function loadIndex(done) {
+    if (index) return done();
+    if (window.CRONCHO_INDEX) { index = window.CRONCHO_INDEX; return done(); }
+    var s = document.createElement("script");
+    s.src = "assets/search-index.js";
+    s.onload = function () { index = window.CRONCHO_INDEX || []; done(); };
+    s.onerror = function () {
+      // last resort: the plain JSON, which works over http(s) but not from file://
+      fetch("search-index.json")
+        .then(function (r) { return r.json(); })
+        .then(function (d) { index = d; done(); })
+        .catch(function () { index = []; done(); });
+    };
+    document.head.appendChild(s);
+  }
+
   function openSearch() {
     if (!dialog) return;
     if (typeof dialog.showModal === "function") dialog.showModal();
@@ -130,12 +146,7 @@
       searchInput.focus();
     }
     if (searchBody) searchBody.innerHTML = '<p class="note">اكتب كلمة، زي: ضغط، سكر، هبوط، تطعيم، ملح.</p>';
-    if (!index) {
-      fetch("search-index.json")
-        .then(function (r) { return r.json(); })
-        .then(function (d) { index = d; })
-        .catch(function () { index = []; });
-    }
+    if (!index) loadIndex(runSearch);
   }
   function closeSearch() {
     if (!dialog) return;
@@ -167,9 +178,8 @@
       .replace(/ة/g, "ه")
       .toLowerCase();
   }
-  if (searchInput) {
-    searchInput.addEventListener("input", function () {
-      var q = normalise(searchInput.value.trim());
+  function runSearch() {
+      var q = searchInput ? normalise(searchInput.value.trim()) : "";
       if (!searchBody) return;
       if (!q) {
         searchBody.innerHTML = '<p class="note">اكتب كلمة، زي: ضغط، سكر، هبوط، تطعيم، ملح.</p>';
@@ -189,8 +199,8 @@
       searchBody.innerHTML = hits.map(function (h) {
         return '<a class="search-result" href="' + h.u + '"><strong>' + h.t + '</strong><span>' + h.s + '</span></a>';
       }).join("");
-    });
   }
+  if (searchInput) searchInput.addEventListener("input", runSearch);
 
   /* ---------- medication list ---------- */
   var medsList = document.getElementById("meds-list");
