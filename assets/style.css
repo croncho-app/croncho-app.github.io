@@ -790,7 +790,7 @@ body.card-page { background: #f1efe9; padding: 1rem; }
 /* Inline video (inhaler guide): 4:5 at every width, no letterboxing, no layout shift */
 .vid { margin: 22px 0 8px; }
 .vid-cap { font-size: 0.95rem; line-height: 1.75; margin: 0 0 12px; color: var(--ink-soft, #333); }
-.vid-player { display: block; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; height: auto; object-fit: cover; margin: 0 auto; border-radius: 14px; background: #0a1014; border: 1px solid rgba(10, 95, 103, 0.25); }
+.vid-player { display: block; width: 100%; max-width: 560px; aspect-ratio: 4 / 5; height: auto; object-fit: cover; margin: 0 auto; border-radius: 14px; background: #0a1014; border: 1px solid rgba(10, 95, 103, 0.25); }
 
 /* Outside video slot (a video from another channel). Nothing renders while it is empty. */
 .outside-video { border-top: 3px solid var(--accent, #ffcf7a); }
